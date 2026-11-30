@@ -6,8 +6,8 @@ import { saveAdminSession } from "../../utils/adminAuth";
 export default function AdminLoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [email, setEmail] = useState("admin@local.test");
-  const [password, setPassword] = useState("change-me-local-only");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const isPortalLogin = location.pathname.startsWith("/portal");
@@ -47,6 +47,8 @@ export default function AdminLoginPage() {
             <label className="block">
               <span className="text-sm text-zinc-400">Email</span>
               <input
+                type="email"
+                autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none focus:border-white"
@@ -57,6 +59,7 @@ export default function AdminLoginPage() {
               <span className="text-sm text-zinc-400">Password</span>
               <input
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 outline-none focus:border-white"
@@ -77,9 +80,6 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          <p className="mt-5 text-xs text-zinc-600">
-            Local development credentials are prefilled.
-          </p>
         </div>
       </div>
     </main>

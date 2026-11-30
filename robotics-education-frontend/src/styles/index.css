@@ -421,6 +421,14 @@ body { margin: 0; min-width: 320px; }
   background-color: #18181b;
 }
 
+.site-theme[data-theme="dark"] .technology-curriculum-featured-card {
+  background: linear-gradient(135deg, #18181b, #172033 60%, #241b36);
+}
+
+.site-theme[data-theme="dark"] .technology-curriculum-featured-card > button > span:first-child {
+  color: #67e8f9;
+}
+
 .site-theme[data-theme="dark"] .technology-curriculum-card :is(.text-slate-600, .text-slate-500) {
   color: #cbd5e1;
 }

@@ -13,6 +13,18 @@ const truncate = (value, maxLength = 150) => {
   return text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text;
 };
 
+const technologyIconStyles = [
+  "from-amber-100 to-orange-200 text-orange-700 shadow-orange-200/60",
+  "from-sky-100 to-indigo-200 text-indigo-700 shadow-indigo-200/60",
+  "from-violet-100 to-fuchsia-200 text-violet-700 shadow-violet-200/60",
+  "from-cyan-100 to-blue-200 text-blue-700 shadow-blue-200/60",
+  "from-rose-100 to-red-200 text-red-700 shadow-rose-200/60",
+  "from-emerald-100 to-teal-200 text-emerald-700 shadow-emerald-200/60",
+  "from-fuchsia-100 to-purple-200 text-purple-700 shadow-fuchsia-200/60",
+  "from-blue-100 to-sky-200 text-sky-700 shadow-sky-200/60",
+  "from-pink-100 to-violet-200 text-violet-700 shadow-pink-200/60",
+];
+
 function ProjectThumbnail({ project }) {
   const [imageFailed, setImageFailed] = useState(false);
   const imageUrl = project.listImageUrl || project.imageUrl;
@@ -41,28 +53,65 @@ function ProjectThumbnail({ project }) {
 }
 
 function TechnologyCard({ technology, index, onExplore }) {
+  const isFeatured = [
+    "block-based-coding-robotics",
+    "software-engineering-system-design",
+  ].includes(technology.slug);
+  const iconStyle = technologyIconStyles[index % technologyIconStyles.length];
+  const resources = isFeatured && Array.isArray(technology.resources)
+    ? technology.resources
+    : [];
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.3, delay: (index % 3) * 0.04 }}
-      className="technology-curriculum-card group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 text-slate-950 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-cyan-300/70 hover:shadow-lg sm:p-6"
+      className={`technology-curriculum-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 text-slate-950 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-cyan-300/70 hover:shadow-lg ${
+        isFeatured
+          ? "technology-curriculum-featured-card bg-gradient-to-br from-white via-white to-cyan-50 p-6 sm:p-8 lg:col-span-2"
+          : "bg-white p-4 sm:p-5"
+      }`}
     >
+      {isFeatured && (
+        <span className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-cyan-200/50 to-violet-200/50 blur-2xl" aria-hidden="true" />
+      )}
       <button
         type="button"
         onClick={() => onExplore(technology.slug)}
-        className="flex flex-1 flex-col text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
+        className="relative flex flex-1 flex-col text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
         aria-label={`Explore ${technology.title}`}
       >
-        <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-cyan-100 via-blue-100 to-violet-100 font-mono text-lg font-bold text-blue-900" aria-hidden="true">
-          {technology.icon || "✦"}
-        </span>
-        <h3 className="mt-4 text-lg font-bold leading-snug">{technology.title}</h3>
-        <p className="technology-card-description mt-2 text-sm leading-6 text-slate-600">{technology.description}</p>
+        {isFeatured && (
+          <span className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-cyan-800">
+            Featured learning pathway
+          </span>
+        )}
+        <h3 className={`font-bold leading-snug ${isFeatured ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}>{technology.title}</h3>
+        <p className={`technology-card-description mt-2 leading-6 text-slate-600 ${isFeatured ? "text-base sm:max-w-2xl sm:text-lg sm:leading-7" : "text-sm"}`}>{technology.description}</p>
+        {resources.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {resources.map((resource) => (
+              <a
+                key={resource.label}
+                href={resource.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => event.stopPropagation()}
+                className="inline-flex min-h-9 items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 transition hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600"
+              >
+                {resource.label} <span className="ml-1.5" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap gap-2">
           {(technology.topics || []).slice(0, 3).map((topic) => (
-            <span key={topic} className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-600">
+            <span key={topic} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-600">
+              <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-md bg-gradient-to-br font-mono text-[10px] font-bold ${iconStyle}`} aria-hidden="true">
+                {technology.icon || "✦"}
+              </span>
               {topic}
             </span>
           ))}
@@ -166,7 +215,7 @@ export default function TechnologyCurriculum() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {technologies.map((technology, index) => (
             <TechnologyCard
               key={technology.slug}

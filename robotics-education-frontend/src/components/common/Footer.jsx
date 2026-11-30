@@ -29,7 +29,6 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">For Families &amp; Educators</h3>
             <div className="space-y-3 text-zinc-400">
               <Link className="footer-link" to="/schools">For Schools</Link>
               <Link className="footer-link" to="/teachers">For Teachers</Link>
