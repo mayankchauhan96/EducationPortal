@@ -1,11 +1,17 @@
 package com.robotics.education.technology;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "technologies")
@@ -44,6 +50,10 @@ public class Technology {
     @Column(nullable = false)
     private boolean published = true;
 
+    @OneToMany(mappedBy = "technology", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OrderBy("displayOrder ASC, id ASC")
+    private List<TechnologyResource> resources = new ArrayList<>();
+
     public Long getId() { return id; }
     public String getSlug() { return slug; }
     public void setSlug(String slug) { this.slug = slug; }
@@ -65,4 +75,5 @@ public class Technology {
     public void setDisplayOrder(Integer displayOrder) { this.displayOrder = displayOrder; }
     public boolean isPublished() { return published; }
     public void setPublished(boolean published) { this.published = published; }
+    public List<TechnologyResource> getResources() { return resources; }
 }

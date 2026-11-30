@@ -111,7 +111,10 @@ public class TechnologyAdminController {
             technology.getResourceLabel(),
             technology.getResourceUrl(),
             technology.getDisplayOrder(),
-            technology.isPublished()
+            technology.isPublished(),
+            technology.getResources().stream()
+                .map(resource -> new TechnologyResourceResponse(resource.getLabel(), resource.getUrl()))
+                .toList()
         );
     }
 }

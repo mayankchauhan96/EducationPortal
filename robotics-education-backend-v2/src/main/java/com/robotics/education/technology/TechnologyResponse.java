@@ -1,5 +1,7 @@
 package com.robotics.education.technology;
 
+import java.util.List;
+
 public record TechnologyResponse(
     Long id,
     String slug,
@@ -11,5 +13,6 @@ public record TechnologyResponse(
     String resourceLabel,
     String resourceUrl,
     Integer displayOrder,
-    boolean published
+    boolean published,
+    List<TechnologyResourceResponse> resources
 ) {}
