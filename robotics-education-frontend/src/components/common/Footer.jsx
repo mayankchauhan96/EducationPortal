@@ -1,21 +1,39 @@
 import { Link } from "react-router-dom";
 import { siteConfig } from "../../config/siteConfig";
+import SocialLinks from "./SocialLinks";
 
-export default function Footer() {
+export default function Footer({ theme }) {
+  const isDark = theme === "dark";
+
   return (
     <footer className="bg-black text-white">
       <div className="container-shell py-16">
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-3 mb-5">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-black text-sm font-bold">
-                {siteConfig.shortName}
-              </span>
-              <span className="font-bold">{siteConfig.name}</span>
-            </div>
-            <p className="max-w-md text-zinc-400 leading-7">
-              {siteConfig.description}
-            </p>
+            <Link
+              to="/"
+              aria-label={`${siteConfig.name} home`}
+              className={`mb-5 ${
+                isDark
+                  ? "block w-full max-w-[420px]"
+                  : "flex w-fit items-center rounded-md footer-logo-surface"
+              }`}
+            >
+              <img
+                src={isDark ? siteConfig.footerArtwork : siteConfig.logo}
+                alt={isDark ? "NextGen Labs: Learn, Build, Innovate" : ""}
+                className={
+                  isDark
+                    ? "block h-auto w-full object-contain"
+                    : "block h-16 w-auto max-w-[160px] object-contain"
+                }
+              />
+            </Link>
+            {!isDark && (
+              <p className="max-w-md text-zinc-400 leading-7">
+                {siteConfig.description}
+              </p>
+            )}
           </div>
 
           <div>
@@ -44,6 +62,7 @@ export default function Footer() {
             <div className="space-y-3 text-zinc-400">
               <p>{siteConfig.email}</p>
               <p>{siteConfig.phone}</p>
+              <SocialLinks iconOnly variant="footer" />
               <Link className="footer-link" to="/demo-request">Book a Demo →</Link>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import PageContentSection from "../common/PageContentSection";
+import SocialLinks from "../common/SocialLinks";
 
 const InnovationImpactSection = lazy(() => import("../home/InnovationImpactSection"));
 const HomeCommunityPreview = lazy(() => import("../home/HomeCommunityPreview"));
@@ -36,6 +37,13 @@ export default function AboutPage() {
         className="bg-zinc-50"
         fallbackSections={fallbackSections}
       />
+      <section className="section bg-zinc-50">
+        <div className="container-shell">
+          <p className="eyebrow">STAY CONNECTED</p>
+          <h2 className="section-title mb-8">Connect with us</h2>
+          <SocialLinks />
+        </div>
+      </section>
       <Suspense fallback={<div className="section min-h-[260px] bg-zinc-950" aria-label="Loading impact section" />}>
         <InnovationImpactSection />
       </Suspense>
