@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getPageContent } from "../../api/pageContentApi";
 import SectionHeader from "../common/SectionHeader";
+import SocialLinks from "../common/SocialLinks";
 
 const fallbackSections = [
   {
@@ -95,8 +96,12 @@ export default function ForSchools() {
           </div>
         )}
 
-        <div className="mt-10">
+        <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <Link to="/demo-request" className="btn-primary">Bring Robotics to Your School <span>↗</span></Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="text-sm font-medium text-zinc-600">Follow our work</span>
+            <SocialLinks iconOnly />
+          </div>
         </div>
       </div>
     </section>

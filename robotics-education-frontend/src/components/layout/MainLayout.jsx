@@ -53,7 +53,7 @@ export default function MainLayout() {
         <Outlet />
       </main>
 
-      <Footer />
+      <Footer theme={theme} />
     </div>
   );
 }

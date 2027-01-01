@@ -16,11 +16,17 @@ export default function Navbar({ theme, onThemeChange }) {
   return (
     <header className="fixed top-0 z-50 w-full border-b border-zinc-200/80 bg-white/90 backdrop-blur-xl">
       <div className="container-shell h-20 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="brand-mark grid h-10 w-10 place-items-center rounded-xl bg-black text-white text-sm font-bold">
-            {siteConfig.shortName}
-          </span>
-          <span className="font-bold tracking-tight">{siteConfig.name}</span>
+        <Link
+          to="/"
+          aria-label={`${siteConfig.name} home`}
+          className="flex h-full w-40 items-center"
+          onClick={() => setOpen(false)}
+        >
+          <img
+            src={theme === "dark" ? siteConfig.logoDark : siteConfig.logo}
+            alt=""
+            className="block h-16 w-auto max-w-[160px] object-contain"
+          />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">

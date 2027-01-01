@@ -1,4 +1,5 @@
 import ContactForm from "../components/common/ContactForm";
+import SocialLinks from "../components/common/SocialLinks";
 
 export default function ContactPage() {
   return (
@@ -14,6 +15,14 @@ export default function ContactPage() {
 
         <div className="mx-auto mt-12 max-w-4xl">
           <ContactForm />
+        </div>
+
+        <div className="mx-auto mt-16 max-w-4xl text-center">
+          <p className="eyebrow">STAY CONNECTED</p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight">Follow our work</h2>
+          <div className="mt-6 flex justify-center">
+            <SocialLinks />
+          </div>
         </div>
       </div>
     </main>

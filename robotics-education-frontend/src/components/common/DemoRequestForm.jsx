@@ -23,13 +23,12 @@ export default function DemoRequestForm() {
   const validate = () => {
     const nextErrors = {};
 
-    if (!form.contactName.trim()) nextErrors.contactName = "Name is required.";
-    else if (form.contactName.length > 120) nextErrors.contactName = "Name must be 120 characters or fewer.";
+    if (form.contactName.length > 120) nextErrors.contactName = "Name must be 120 characters or fewer.";
     if (!form.schoolName.trim()) nextErrors.schoolName = "School name is required.";
     else if (form.schoolName.length > 160) nextErrors.schoolName = "School name must be 160 characters or fewer.";
-    if (!form.email.trim()) nextErrors.email = "Email is required.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) nextErrors.email = "Enter a valid email.";
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) nextErrors.email = "Enter a valid email.";
     else if (form.email.length > 160) nextErrors.email = "Email must be 160 characters or fewer.";
+    if (!form.phone.trim()) nextErrors.phone = "Phone number is required.";
     if (form.phone.length > 30) nextErrors.phone = "Phone number must be 30 characters or fewer.";
     if (form.city.length > 100) nextErrors.city = "City must be 100 characters or fewer.";
     if (form.role.length > 100) nextErrors.role = "Role must be 100 characters or fewer.";
@@ -60,7 +59,7 @@ export default function DemoRequestForm() {
 
     try {
       await submitDemoRequest(form);
-      setSuccess("Your school demo request has been received. Our team will follow up using the email you provided.");
+      setSuccess("Your school demo request has been received. Our team will follow up using your phone number.");
       setForm(initialState);
     } catch (error) {
       console.error("Demo request failed:", error);
@@ -74,8 +73,8 @@ export default function DemoRequestForm() {
     <form onSubmit={handleSubmit} noValidate className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm md:p-8">
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label htmlFor="demo-contact-name" className="mb-2 block text-sm font-medium text-zinc-700">Name <span aria-hidden="true">*</span></label>
-          <input id="demo-contact-name" name="contactName" autoComplete="name" maxLength={120} required aria-invalid={Boolean(errors.contactName)} aria-describedby={errors.contactName ? "demo-contact-name-error" : undefined} value={form.contactName} onChange={handleChange} className="form-field" />
+          <label htmlFor="demo-contact-name" className="mb-2 block text-sm font-medium text-zinc-700">Name</label>
+          <input id="demo-contact-name" name="contactName" autoComplete="name" maxLength={120} aria-invalid={Boolean(errors.contactName)} aria-describedby={errors.contactName ? "demo-contact-name-error" : undefined} value={form.contactName} onChange={handleChange} className="form-field" />
           {errors.contactName && <p id="demo-contact-name-error" className="mt-2 text-sm text-red-600">{errors.contactName}</p>}
         </div>
 
@@ -86,14 +85,14 @@ export default function DemoRequestForm() {
         </div>
 
         <div>
-          <label htmlFor="demo-email" className="mb-2 block text-sm font-medium text-zinc-700">Email <span aria-hidden="true">*</span></label>
-          <input id="demo-email" type="email" name="email" autoComplete="email" maxLength={160} required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "demo-email-error" : undefined} value={form.email} onChange={handleChange} className="form-field" />
+          <label htmlFor="demo-email" className="mb-2 block text-sm font-medium text-zinc-700">Email</label>
+          <input id="demo-email" type="email" name="email" autoComplete="email" maxLength={160} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "demo-email-error" : undefined} value={form.email} onChange={handleChange} className="form-field" />
           {errors.email && <p id="demo-email-error" className="mt-2 text-sm text-red-600">{errors.email}</p>}
         </div>
 
         <div>
-          <label htmlFor="demo-phone" className="mb-2 block text-sm font-medium text-zinc-700">Phone</label>
-          <input id="demo-phone" type="tel" name="phone" autoComplete="tel" maxLength={30} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "demo-phone-error" : undefined} value={form.phone} onChange={handleChange} className="form-field" />
+          <label htmlFor="demo-phone" className="mb-2 block text-sm font-medium text-zinc-700">Phone <span aria-hidden="true">*</span></label>
+          <input id="demo-phone" type="tel" name="phone" autoComplete="tel" maxLength={30} required aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "demo-phone-error" : undefined} value={form.phone} onChange={handleChange} className="form-field" />
           {errors.phone && <p id="demo-phone-error" className="mt-2 text-sm text-red-600">{errors.phone}</p>}
         </div>
 
